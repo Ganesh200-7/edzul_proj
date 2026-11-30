@@ -1,67 +1,114 @@
-# WildLife Explorer
+# WildLife Explorer – Global Species Discovery
 
-> *"Exploring today. Conserving tomorrow."*
+> **Project Mission:** *“Exploring today. Conserving tomorrow.”*
 
-WildLife Explorer is a web app I built to help people easily search for any animal and learn about it in one place. Instead of looking up confusing scientific websites, you can just type a normal animal name—even with a small spelling mistake—and see its photos, facts, family tree, and a world map of where it has been spotted.
+**WildLife Explorer** is an easy-to-use web app where anyone can search for any animal (like *Tiger*, *Elephant*, *Axolotl*, or even with spelling mistakes like *aligator*) and instantly explore its scientific family tree, real-world photos, habitat & diet facts, and a live world map of real sightings.
 
-- **Live Website:** https://edzul-proj-ohnqplitg-gani16.vercel.app
-- **Demo Video:** [Watch on Google Drive](https://drive.google.com/file/d/1Gbmzq2zzGiiDsGjsZ8EOyFDTKFc8TLLB/view?usp=sharing)
-
----
-
-## Why I Built This
-
-Most wildlife databases only work well if you already know the exact Latin name of an animal (like *Panthera tigris*). I wanted to make something simple for students and nature lovers where you can just type "tiger", "peacock", or "axolotl" and immediately get real sightings, photos, and clear information.
+- **Live Website:** [WildLife Explorer on Vercel](https://edzul-proj-ohnqplitg-gani16.vercel.app)
+- **Demo Video:** [Watch Demo on Google Drive](https://drive.google.com/file/d/1Gbmzq2zzGiiDsGjsZ8EOyFDTKFc8TLLB/view?usp=sharing)
 
 ---
 
-## What You Can Do On This Site
+## What Problem Does It Solve?
 
-- **Search any animal:** Type a common name, scientific name, or even a misspelled name. If the main databases are unsure, DeepSeek AI helps figure out which animal you meant.
-- **See the Animal Family Tree:** Shows the animal's classification using simple words (Life Group, Body Type, Animal Type, etc.) instead of only hard scientific terms.
-- **View real photos:** Pulls Creative Commons wildlife photos with proper photographer credits and a full-screen viewer.
-- **Explore the world map:** Interactive Leaflet map with Satellite and Terrain views showing real GPS pins of sightings.
-- **Filter by country:** Narrow down sightings to a specific country like India, South Africa, the US, or Kenya.
-- **Works offline too:** Has a built-in Sample Mode toggle in the top bar in case the internet or an external API is down during a demo.
-- **Light & Dark Mode:** Switch between light and dark themes anytime.
+Scientific wildlife databases usually require exact Latin names (like *Panthera tigris*), and animal information is scattered across different websites. **WildLife Explorer** brings everything together in one clean interface and uses AI so everyday users can search naturally.
+
+---
+
+## How It Works (4 Simple Steps)
+
+1. **You search an animal** in the search bar (e.g., `"peacock"`, `"rat"`, or `"aye aye"`).
+2. **Our backend checks live scientific databases** (**GBIF** first, then **iNaturalist**) to find the exact species.
+3. **AI helps when needed:** If the search has a typo, slang, or an obscure name, **DeepSeek AI** identifies the right animal, filters out non-animals (like `"car"` or `"pizza"`), and summarizes its habitat, diet, and conservation status.
+4. **Everything appears on screen:** Species card, photo gallery, country filter, interactive world map, and sighting records—with an **Offline Sample Mode** backup if the internet or an API is down.
+
+---
+
+## Key Features
+
+- **Simple Animal Family Tree:** Shows classification in plain English (*Life Group*, *Body Type*, *Animal Type*, *Lifestyle Group*, *Animal Family*, *Close Group*) alongside scientific names.
+- **Smart AI Search + 1-Hour Cache:** Understands spelling mistakes and rare animals while caching repeat searches to stay fast.
+- **Interactive GIS Map (Leaflet):** Displays real GPS sighting pins on **Satellite** and **Terrain** map layers, with **Fullscreen**, **Recenter**, and **Zoom** controls.
+- **Verified Photo Gallery:** Shows Creative Commons wildlife photos with photographer credits and a full-screen lightbox viewer.
+- **Country & Record Filters:** Filter sightings by country (India, South Africa, USA, Kenya, etc.), photos, GPS coordinates, or observation type, plus **Load More** pagination.
+- **Light & Dark Mode:** Adaptive UI with clear contrast across the navbar, cards, map, and wildlife meadow silhouette footer.
+- **Offline Sample Mode:** One-click switch in the navbar to use built-in sample data when offline.
 
 ---
 
 ## Tech Stack
 
-- **Frontend & Backend:** Next.js 16, React, TypeScript, Tailwind CSS
-- **Maps:** Leaflet (with Esri Satellite & Terrain tiles)
-- **Data & Photos:** GBIF API, iNaturalist API, Wikimedia Commons
-- **AI Helper:** DeepSeek API (for fixing typos and rare animal names)
+| Part | Technology | What It Does |
+|---|---|---|
+| **Frontend & Backend** | Next.js 16 (App Router), React 19, TypeScript 5 | Builds the UI pages and server API routes (`/api/species`, `/api/occurrences`) |
+| **Styling** | Tailwind CSS v4 | Responsive layout, cards, Light/Dark themes |
+| **Maps** | Leaflet + Esri Map Tiles | Interactive Satellite & Terrain world map with GPS pins |
+| **AI Helper** | DeepSeek API (`deepseek-flash`) | Fixes typos, identifies rare animals, and extracts habitat/diet/status |
+| **Wildlife Data** | GBIF, iNaturalist & Wikimedia APIs | Provides real scientific sightings, taxonomy, and licensed photos |
 
 ---
 
-## Main Folders
+## Project Folder Structure
 
-- `src/app/` — The main page (`page.tsx`), layout, styles, and backend API routes (`/api/species`, `/api/occurrences`).
-- `src/services/` — Handles fetching animal data from GBIF, iNaturalist, and DeepSeek AI.
-- `src/components/` — All UI parts like the navbar, search bar, species card, photo gallery, map, observation list, and footer.
-- `src/data/` — Built-in sample animal data used for Offline Mode.
-- `src/types/` — TypeScript types for species, photos, and sightings.
+```text
+wildlife/
+├── public/images/              # App logo and local sample wildlife images
+├── src/
+│   ├── app/
+│   │   ├── page.tsx            # Main page connecting search, map, gallery, and records
+│   │   ├── layout.tsx          # Root HTML layout, fonts, and page metadata
+│   │   ├── globals.css         # Global styles, Light/Dark surface themes, map popup CSS
+│   │   └── api/
+│   │       ├── species/route.ts       # Backend API: handles animal search
+│   │       └── occurrences/route.ts   # Backend API: loads more sighting pages
+│   ├── services/
+│   │   ├── wildlifeService.ts         # Main search engine (GBIF -> iNaturalist -> AI -> Fallback)
+│   │   └── llmWildlifeService.ts      # DeepSeek AI integration with 1-hour cache & 9s timeout
+│   ├── components/
+│   │   ├── Header.tsx          # Sticky navbar (Logo, Nav links, Live/Offline switch, Dark/Light mode)
+│   │   ├── HeroSection.tsx     # Full-width search banner, popular chips, and feature cards
+│   │   ├── SpeciesCard.tsx     # Animal overview, Animal Family Tree, and ecological facts
+│   │   ├── ImageGallery.tsx    # Photo viewer, thumbnails, and full-screen lightbox
+│   │   ├── CountryFilter.tsx   # Country dropdown filter
+│   │   ├── ObservationMap.tsx  # Interactive Leaflet map (Satellite & Terrain)
+│   │   ├── ObservationList.tsx # Sighting cards, filters, detail modal, and Load More
+│   │   ├── StatusAlerts.tsx    # Loading skeleton, empty state, error & sample banners
+│   │   ├── AboutModal.tsx      # Project overview popup
+│   │   └── Footer.tsx          # Wildlife meadow silhouette footer with quick links
+│   ├── data/
+│   │   └── sampleWildlife.ts   # Built-in offline sample dataset
+│   └── types/
+│       └── wildlife.ts         # TypeScript data models
+├── next.config.ts              # Next.js configuration
+└── package.json                # Dependencies and scripts
+```
 
 ---
 
-## How to Run It
+## How to Run Locally
 
-1. Install packages:
+1. **Install dependencies:**
    ```bash
    npm install
    ```
 
-2. (Optional) Add your DeepSeek API key in `.env.local`:
+2. **Configure environment variables (optional, for DeepSeek AI):**
+   Create a `.env.local` file in the project root:
    ```env
    DEEPSEEK_API_KEY=your_api_key_here
    LLM_BASE_URL=https://api.deepseek.com
    LLM_MODEL=deepseek-flash
    ```
+   *(Without a key, the app still works using GBIF, iNaturalist, and Offline Sample Mode.)*
 
-3. Start the app:
+3. **Start the development server:**
    ```bash
    npm run dev
    ```
-   Then open `http://localhost:3000` in your browser.
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+4. **Build for production:**
+   ```bash
+   npm run build
+   npm run start
+   ```
