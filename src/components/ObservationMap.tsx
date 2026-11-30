@@ -308,42 +308,62 @@ export const ObservationMap: React.FC<ObservationMapProps> = ({
   return (
     <div
       ref={mapWrapperRef}
-      className={`space-y-3 transition-all duration-300 ${
+      className={`transition-all duration-300 ${
         isFullscreen
-          ? 'fixed inset-0 z-50 p-4 sm:p-6 bg-stone-950/95 backdrop-blur-xl flex flex-col'
-          : 'relative'
+          ? `fixed inset-0 z-50 p-4 sm:p-6 backdrop-blur-xl flex flex-col gap-4 ${
+              isDarkMode ? 'bg-stone-950/95 text-stone-100' : 'bg-stone-100/95 text-stone-900'
+            }`
+          : `rounded-3xl border p-5 sm:p-7 space-y-5 shadow-xl card-3d ${
+              isDarkMode ? 'glass-panel-dark' : 'glass-panel-light'
+            }`
       }`}
     >
       {/* Top Header & GIS Status Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-green-700 flex items-center justify-center text-white shadow-md shadow-emerald-950/40">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-md shadow-emerald-950/30 shrink-0">
             <MapIcon className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900 dark:text-white flex items-center gap-2">
-              <span>Geographic Distribution &amp; Field Coordinates</span>
-              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+            <h3
+              className={`text-lg sm:text-xl font-extrabold tracking-tight flex flex-wrap items-center gap-2 ${
+                isDarkMode ? 'text-white' : 'text-stone-900'
+              }`}
+            >
+              <span>Geographic Distribution &amp; Sightings Map</span>
+              <span
+                className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
+                  isDarkMode
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                }`}
+              >
                 Interactive GIS
               </span>
             </h3>
-            <p className="text-xs text-stone-500 dark:text-stone-400">
+            <p className={`text-xs mt-0.5 ${isDarkMode ? 'text-stone-400' : 'text-stone-600'}`}>
               Live spatial occurrence mapping powered by verified citizen science &amp; museum specimens
             </p>
           </div>
         </div>
 
         {/* Right Status Chips */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold px-3 py-1 rounded-xl bg-stone-100 dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-800 flex items-center gap-1.5 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>{geoObservations.length} verified coordinates</span>
+        <div className="flex items-center gap-2 shrink-0">
+          <span
+            className={`text-xs font-bold px-3.5 py-1.5 rounded-xl border flex items-center gap-2 shadow-xs ${
+              isDarkMode
+                ? 'bg-stone-900/90 text-stone-200 border-stone-700'
+                : 'bg-stone-50 text-stone-800 border-stone-200'
+            }`}
+          >
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>{geoObservations.length} GPS pins</span>
           </span>
 
           {isFullscreen && (
             <button
               onClick={toggleFullscreen}
-              className="p-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500 transition-colors shadow-md flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500 transition-colors shadow-md flex items-center gap-1.5 text-xs font-bold cursor-pointer"
             >
               <Minimize2 className="w-4 h-4" />
               <span>Exit Fullscreen</span>
@@ -354,23 +374,27 @@ export const ObservationMap: React.FC<ObservationMapProps> = ({
 
       {/* Main Map Box */}
       <div
-        className={`relative rounded-3xl overflow-hidden border shadow-2xl transition-all duration-300 ${
-          isFullscreen ? 'flex-1 w-full min-h-0' : 'h-[440px] sm:h-[520px]'
+        className={`relative rounded-2xl overflow-hidden border shadow-inner transition-all duration-300 ${
+          isFullscreen ? 'flex-1 w-full min-h-0' : 'h-[430px] sm:h-[510px]'
         } ${
           isDarkMode
-            ? 'border-emerald-500/20 bg-stone-950 shadow-emerald-950/20'
-            : 'border-emerald-200 bg-stone-100 shadow-stone-300/40'
+            ? 'border-emerald-500/25 bg-stone-950'
+            : 'border-stone-200 bg-stone-100'
         }`}
       >
         {geoObservations.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center p-8 text-center bg-stone-900/50 backdrop-blur-sm">
-            <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-3">
+          <div
+            className={`h-full flex flex-col items-center justify-center p-8 text-center backdrop-blur-sm ${
+              isDarkMode ? 'bg-stone-900/70 text-stone-100' : 'bg-stone-50 text-stone-900'
+            }`}
+          >
+            <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 mb-3">
               <MapPinOff className="w-7 h-7" />
             </div>
-            <h4 className="text-base font-bold text-stone-200">
+            <h4 className={`text-base font-bold ${isDarkMode ? 'text-stone-100' : 'text-stone-900'}`}>
               Geographic Coordinates Obscured or Unavailable
             </h4>
-            <p className="text-xs text-stone-400 mt-1 max-w-md leading-relaxed">
+            <p className={`text-xs mt-1.5 max-w-md leading-relaxed ${isDarkMode ? 'text-stone-400' : 'text-stone-600'}`}>
               For vulnerable or endangered wildlife, precise geographic GPS coordinates are often
               deliberately generalized by conservation agencies (such as GBIF and iNaturalist) to
               safeguard natural populations from illegal poaching and disturbance.
@@ -382,7 +406,13 @@ export const ObservationMap: React.FC<ObservationMapProps> = ({
             <div ref={mapContainerRef} className="w-full h-full z-0" />
 
             {/* Floating Map Control Bar (Top Left): Multi-layer Switcher */}
-            <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 p-1.5 rounded-2xl bg-stone-950/85 backdrop-blur-md border border-emerald-500/30 shadow-xl">
+            <div
+              className={`absolute top-3.5 left-3.5 z-10 flex items-center gap-1 p-1 rounded-2xl backdrop-blur-md border shadow-lg ${
+                isDarkMode
+                  ? 'bg-stone-950/90 border-emerald-500/30 text-stone-200'
+                  : 'bg-white/95 border-stone-200 text-stone-800'
+              }`}
+            >
               {MAP_LAYERS.map((layer) => {
                 const IconComponent = layer.icon;
                 const isActive = activeLayer === layer.id;
@@ -391,10 +421,12 @@ export const ObservationMap: React.FC<ObservationMapProps> = ({
                     key={layer.id}
                     type="button"
                     onClick={() => switchLayer(layer.id)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-gradient-to-r from-emerald-600 to-green-600 text-white shadow-md shadow-emerald-950/50'
-                        : 'text-stone-300 hover:text-white hover:bg-white/10'
+                        ? 'bg-emerald-600 text-white shadow-sm'
+                        : isDarkMode
+                          ? 'text-stone-300 hover:text-white hover:bg-stone-800'
+                          : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100'
                     }`}
                     title={`Switch to ${layer.label} layer`}
                   >
@@ -405,12 +437,16 @@ export const ObservationMap: React.FC<ObservationMapProps> = ({
               })}
             </div>
 
-            {/* Floating Navigation Controls (Top Right): Fullscreen & Recenter */}
-            <div className="absolute top-4 right-4 z-10 flex flex-col gap-1.5">
+            {/* Floating Navigation Controls (Top Right): Fullscreen, Recenter & Zoom */}
+            <div className="absolute top-3.5 right-3.5 z-10 flex flex-col gap-1.5">
               <button
                 type="button"
                 onClick={toggleFullscreen}
-                className="w-9 h-9 rounded-xl bg-stone-950/85 hover:bg-stone-900 backdrop-blur-md border border-emerald-500/30 text-emerald-300 hover:text-white flex items-center justify-center shadow-lg transition-transform active:scale-90 cursor-pointer"
+                className={`w-9 h-9 rounded-xl backdrop-blur-md border flex items-center justify-center shadow-lg transition-transform active:scale-90 cursor-pointer ${
+                  isDarkMode
+                    ? 'bg-stone-950/90 hover:bg-stone-900 border-emerald-500/30 text-emerald-300 hover:text-white'
+                    : 'bg-white/95 hover:bg-stone-50 border-stone-200 text-stone-700 hover:text-stone-950'
+                }`}
                 title={isFullscreen ? 'Exit Fullscreen' : 'Expand Fullscreen Map'}
               >
                 {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -419,27 +455,41 @@ export const ObservationMap: React.FC<ObservationMapProps> = ({
               <button
                 type="button"
                 onClick={fitToObservations}
-                className="w-9 h-9 rounded-xl bg-stone-950/85 hover:bg-stone-900 backdrop-blur-md border border-emerald-500/30 text-emerald-300 hover:text-white flex items-center justify-center shadow-lg transition-transform active:scale-90 cursor-pointer"
+                className={`w-9 h-9 rounded-xl backdrop-blur-md border flex items-center justify-center shadow-lg transition-transform active:scale-90 cursor-pointer ${
+                  isDarkMode
+                    ? 'bg-stone-950/90 hover:bg-stone-900 border-emerald-500/30 text-emerald-300 hover:text-white'
+                    : 'bg-white/95 hover:bg-stone-50 border-stone-200 text-stone-700 hover:text-stone-950'
+                }`}
                 title="Fit to All Species Points"
               >
                 <Crosshair className="w-4 h-4" />
               </button>
 
               {/* Custom Zoom Buttons */}
-              <div className="flex flex-col rounded-xl overflow-hidden border border-emerald-500/30 bg-stone-950/85 backdrop-blur-md shadow-lg">
+              <div
+                className={`flex flex-col rounded-xl overflow-hidden border backdrop-blur-md shadow-lg ${
+                  isDarkMode
+                    ? 'border-emerald-500/30 bg-stone-950/90 text-emerald-300'
+                    : 'border-stone-200 bg-white/95 text-stone-700'
+                }`}
+              >
                 <button
                   type="button"
                   onClick={handleZoomIn}
-                  className="w-9 h-9 text-emerald-300 hover:text-white hover:bg-white/10 flex items-center justify-center font-bold text-lg transition-colors cursor-pointer"
+                  className={`w-9 h-9 flex items-center justify-center font-bold text-lg transition-colors cursor-pointer ${
+                    isDarkMode ? 'hover:text-white hover:bg-stone-800' : 'hover:text-stone-950 hover:bg-stone-100'
+                  }`}
                   title="Zoom In"
                 >
                   +
                 </button>
-                <div className="h-[1px] bg-emerald-500/20" />
+                <div className={`h-[1px] ${isDarkMode ? 'bg-emerald-500/20' : 'bg-stone-200'}`} />
                 <button
                   type="button"
                   onClick={handleZoomOut}
-                  className="w-9 h-9 text-emerald-300 hover:text-white hover:bg-white/10 flex items-center justify-center font-bold text-lg transition-colors cursor-pointer"
+                  className={`w-9 h-9 flex items-center justify-center font-bold text-lg transition-colors cursor-pointer ${
+                    isDarkMode ? 'hover:text-white hover:bg-stone-800' : 'hover:text-stone-950 hover:bg-stone-100'
+                  }`}
                   title="Zoom Out"
                 >
                   &minus;
@@ -448,12 +498,18 @@ export const ObservationMap: React.FC<ObservationMapProps> = ({
             </div>
 
             {/* Bottom Floating Legend Bar */}
-            <div className="absolute bottom-4 left-4 right-4 z-10 pointer-events-none flex flex-wrap items-center justify-between gap-2">
-              <div className="pointer-events-auto flex items-center gap-3 px-3.5 py-1.5 rounded-2xl bg-stone-950/85 backdrop-blur-md border border-emerald-500/30 text-[11px] text-stone-200 shadow-xl">
-                <span className="font-semibold text-emerald-400">Map Legend:</span>
+            <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 pointer-events-none flex flex-wrap items-center justify-between gap-2">
+              <div
+                className={`pointer-events-auto flex items-center gap-3 px-3.5 py-1.5 rounded-2xl backdrop-blur-md border text-[11px] font-medium shadow-lg ${
+                  isDarkMode
+                    ? 'bg-stone-950/90 border-emerald-500/30 text-stone-200'
+                    : 'bg-white/95 border-stone-200 text-stone-800'
+                }`}
+              >
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">Legend:</span>
                 <span className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shadow-sm shadow-emerald-500/50" />
-                  <span>Field Observation</span>
+                  <span>Field Sighting</span>
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block shadow-sm shadow-sky-500/50" />
@@ -461,9 +517,15 @@ export const ObservationMap: React.FC<ObservationMapProps> = ({
                 </span>
               </div>
 
-              <div className="pointer-events-auto hidden md:flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-stone-950/85 backdrop-blur-md border border-emerald-500/30 text-[11px] text-emerald-300 shadow-xl">
-                <Compass className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Click any beacon to view observer records and field photos</span>
+              <div
+                className={`pointer-events-auto hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-2xl backdrop-blur-md border text-[11px] font-semibold shadow-lg ${
+                  isDarkMode
+                    ? 'bg-stone-950/90 border-emerald-500/30 text-emerald-300'
+                    : 'bg-white/95 border-stone-200 text-stone-700'
+                }`}
+              >
+                <Compass className="w-3.5 h-3.5 text-emerald-500" />
+                <span>Click any pin to view observer details &amp; photos</span>
               </div>
             </div>
           </>

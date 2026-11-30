@@ -43,8 +43,12 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isDarkM
 
         {/* Modal Header */}
         <div className="flex items-center gap-3.5 mb-5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-green-700 flex items-center justify-center text-white shadow-lg shadow-emerald-950/40">
-            <Leaf className="w-6 h-6" />
+          <div className="w-13 h-13 rounded-2xl bg-white p-0.5 flex items-center justify-center shadow-lg shadow-emerald-950/40 border border-emerald-200 overflow-hidden">
+            <img
+              src="/images/wildlife-logo.jpg"
+              alt="WildLife Explorer Logo"
+              className="w-full h-full object-contain rounded-xl"
+            />
           </div>
           <div>
             <h3 className="text-2xl font-extrabold tracking-tight font-display">WildLife Explorer</h3>

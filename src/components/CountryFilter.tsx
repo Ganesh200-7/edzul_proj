@@ -52,7 +52,11 @@ export const CountryFilter: React.FC<CountryFilterProps> = ({
           }`}
         >
           {TOP_COUNTRIES.map((c) => (
-            <option key={c.code} value={c.code} className="bg-stone-900 text-white py-1">
+            <option
+              key={c.code}
+              value={c.code}
+              className={isDarkMode ? 'bg-stone-900 text-stone-100 py-1' : 'bg-white text-stone-900 py-1'}
+            >
               {c.name}
             </option>
           ))}

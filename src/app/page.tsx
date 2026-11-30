@@ -316,6 +316,7 @@ export default function WildlifeExplorerPage() {
         onSearch={handleSearchSubmit}
         isLoading={isLoading}
         currentQuery={query}
+        isDarkMode={isDarkMode}
       />
 
       {/* Main Content Area */}

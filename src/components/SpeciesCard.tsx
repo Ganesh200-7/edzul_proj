@@ -33,14 +33,14 @@ export const SpeciesCard: React.FC<SpeciesCardProps> = ({
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  // Taxonomic classification hierarchy
+  // Simple, user-friendly labels for taxonomic classification hierarchy
   const classificationEntries = [
-    { label: 'Kingdom', val: species.classification?.kingdom },
-    { label: 'Phylum', val: species.classification?.phylum },
-    { label: 'Class', val: species.classification?.class },
-    { label: 'Order', val: species.classification?.order },
-    { label: 'Family', val: species.classification?.family },
-    { label: 'Genus', val: species.classification?.genus },
+    { label: 'Life Group', scientificLabel: 'Kingdom', val: species.classification?.kingdom },
+    { label: 'Body Type', scientificLabel: 'Phylum', val: species.classification?.phylum },
+    { label: 'Animal Type', scientificLabel: 'Class', val: species.classification?.class },
+    { label: 'Lifestyle Group', scientificLabel: 'Order', val: species.classification?.order },
+    { label: 'Animal Family', scientificLabel: 'Family', val: species.classification?.family },
+    { label: 'Close Group', scientificLabel: 'Genus', val: species.classification?.genus },
   ].filter((item) => Boolean(item.val));
 
   return (
@@ -172,18 +172,19 @@ export const SpeciesCard: React.FC<SpeciesCardProps> = ({
         </div>
       </div>
 
-      {/* Complete Taxonomic Classification Hierarchy Grid */}
+      {/* Simple Animal Family Tree Grid */}
       {classificationEntries.length > 0 && (
         <div className="mb-7">
           <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-3 flex items-center gap-1.5">
             <Compass className="w-4 h-4" />
-            <span>Taxonomic Classification Hierarchy:</span>
+            <span>Animal Family Tree:</span>
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
             {classificationEntries.map((item, idx) => (
               <div
                 key={item.label}
+                title={`Scientific rank: ${item.scientificLabel}`}
                 className={`p-3.5 rounded-2xl border transition-all ${
                   isDarkMode
                     ? 'bg-emerald-950/30 border-emerald-800/30 hover:border-emerald-500/50'
