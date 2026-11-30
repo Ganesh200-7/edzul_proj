@@ -4,7 +4,7 @@
 
 **WildLife Explorer** is an easy-to-use web app where anyone can search for any animal (like *Tiger*, *Elephant*, *Axolotl*, or even with spelling mistakes like *aligator*) and instantly explore its scientific family tree, real-world photos, habitat & diet facts, and a live world map of real sightings.
 
-- **Live Website:** [WildLife Explorer on Vercel](https://edzul-proj-ohnqplitg-gani16.vercel.app)
+- **Live Website:** [WildLife Explorer on Vercel](https://edzul-proj.vercel.app)
 - **Demo Video:** [Watch Demo on Google Drive](https://drive.google.com/file/d/1Gbmzq2zzGiiDsGjsZ8EOyFDTKFc8TLLB/view?usp=sharing)
 
 ---
